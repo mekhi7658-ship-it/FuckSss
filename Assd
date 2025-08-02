@@ -1,0 +1,47 @@
+-- This is where you will write the code for your custom UI.
+local function BuildYourInterface()
+	
+    -- 1. Create your ScreenGui and a container frame.
+    local myScreenGui = Instance.new("ScreenGui")
+    myScreenGui.Name = "SpawnerUI"
+    myScreenGui.ResetOnSpawn = false -- So the UI doesn't disappear when you respawn
+    myScreenGui.Parent = PlayerGui
+
+    local mainFrame = Instance.new("Frame")
+    mainFrame.Size = UDim2.new(0, 300, 0, 400)
+    mainFrame.Position = UDim2.new(0.5, -150, 0.5, -200)
+    mainFrame.BackgroundColor3 = Color3.fromRGB(45, 45, 45)
+    mainFrame.Parent = myScreenGui
+
+    -- 2. Create a button that uses one of the handler functions.
+    local spawnPetButton = Instance.new("TextButton")
+    spawnPetButton.Name = "SpawnDogButton"
+    spawnPetButton.Text = "Spawn a Dog"
+    spawnPetButton.Size = UDim2.new(1, -20, 0, 30)
+    spawnPetButton.Position = UDim2.new(0, 10, 0, 10)
+    spawnPetButton.Parent = mainFrame
+	
+    -- 3. Connect the button to the Spawner function.
+    -- This example spawns 1 Dog with a weight (kg) of 5 and age of 2.
+    spawnPetButton.MouseButton1Click:Connect(function()
+        -- You would normally get these values from TextBoxes in your UI.
+        local petToSpawn = "Dog" -- A name from the 'pet_names' table
+        local amountToSpawn = "1"
+        local kgOfPet = "5"
+        local ageOfPet = "2"
+
+        handleSpawnPet(petToSpawn, amountToSpawn, kgOfPet, ageOfPet)
+    end)
+	
+	-- Example for the dupe button
+	local dupeButton = Instance.new("TextButton")
+    dupeButton.Name = "DupeButton"
+    dupeButton.Text = "Duplicate Held Tool"
+    dupeButton.Size = UDim2.new(1, -20, 0, 30)
+    dupeButton.Position = UDim2.new(0, 10, 0, 50) -- Position it below the first button
+    dupeButton.Parent = mainFrame
+
+	dupeButton.MouseButton1Click:Connect(handleDupeItem)
+
+	print("Custom UI has been built and is ready to use.")
+end
